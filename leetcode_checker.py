@@ -12,7 +12,6 @@ a definitive "Not Solved". See README.md for details.
 """
 
 import argparse
-import csv
 import json
 import sys
 import time
@@ -87,7 +86,6 @@ def main():
     )
     parser.add_argument("--usernames-file", default="usernames.txt", help="Path to file with one LeetCode username per line")
     parser.add_argument("--problems-file", default="problems.txt", help="Path to file with one LeetCode problem title-slug per line")
-    parser.add_argument("--output", default="results.csv", help="Path to write the output CSV")
     parser.add_argument("--delay", type=float, default=1.0, help="Seconds to wait between requests (be polite to LeetCode's API)")
     args = parser.parse_args()
 
@@ -99,32 +97,25 @@ def main():
     if not problems:
         sys.exit(f"No problems found in {args.problems_file}")
 
-    rows = []
     for i, username in enumerate(usernames):
-        print(f"[{i + 1}/{len(usernames)}] Checking {username}...", file=sys.stderr)
         exists, solved_slugs, error = fetch_user_recent_solves(username)
 
         if exists is None:
-            result = f"ERROR: {error}"
+            print(f"{username} ERROR: {error}")
         elif exists is False:
-            result = "USER NOT FOUND"
+            print(f"{username} USER NOT FOUND")
         else:
             missing = [p for p in problems if p not in solved_slugs]
+            solved_count = len(problems) - len(missing)
             if not missing:
-                result = f"{len(problems)}/{len(problems)}"
+                print(f"{username} {solved_count}/{len(problems)} all leetcode good")
             else:
-                result = "Missing: " + ", ".join(missing)
-        rows.append({"username": username, "result": result})
+                print(f"{username} {solved_count}/{len(problems)}")
+                for problem in missing:
+                    print(f" - Missing {problem}")
 
         if i < len(usernames) - 1:
             time.sleep(args.delay)
-
-    with open(args.output, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["username", "result"])
-        writer.writeheader()
-        writer.writerows(rows)
-
-    print(f"Wrote results for {len(usernames)} user(s) x {len(problems)} problem(s) to {args.output}", file=sys.stderr)
 
 
 if __name__ == "__main__":
