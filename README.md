@@ -14,8 +14,9 @@ problems, and writes the results to a CSV.
    python leetcode_checker.py
    ```
 
-4. Results are written to `results.csv` (one row per username, one column
-   per problem).
+4. Results are written to `results.csv` — one row per username. If a user
+   has solved every problem, the row shows `x/x` (e.g. `3/3`). If any are
+   missing, it lists which ones, e.g. `Missing: two-sum, valid-parentheses`.
 
 Optional flags:
 

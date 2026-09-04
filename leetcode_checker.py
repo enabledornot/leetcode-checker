@@ -104,22 +104,23 @@ def main():
         print(f"[{i + 1}/{len(usernames)}] Checking {username}...", file=sys.stderr)
         exists, solved_slugs, error = fetch_user_recent_solves(username)
 
-        row = {"username": username}
-        for problem in problems:
-            if exists is None:
-                row[problem] = f"ERROR: {error}"
-            elif exists is False:
-                row[problem] = "USER NOT FOUND"
+        if exists is None:
+            result = f"ERROR: {error}"
+        elif exists is False:
+            result = "USER NOT FOUND"
+        else:
+            missing = [p for p in problems if p not in solved_slugs]
+            if not missing:
+                result = f"{len(problems)}/{len(problems)}"
             else:
-                row[problem] = "Solved" if problem in solved_slugs else "Not found in recent AC"
-        rows.append(row)
+                result = "Missing: " + ", ".join(missing)
+        rows.append({"username": username, "result": result})
 
         if i < len(usernames) - 1:
             time.sleep(args.delay)
 
-    fieldnames = ["username"] + problems
     with open(args.output, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer = csv.DictWriter(f, fieldnames=["username", "result"])
         writer.writeheader()
         writer.writerows(rows)
 
