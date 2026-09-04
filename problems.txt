@@ -1,0 +1,5 @@
+# One LeetCode problem per line, using the slug from the problem's URL.
+# e.g. https://leetcode.com/problems/two-sum/ -> two-sum
+# Lines starting with # are ignored.
+two-sum
+valid-parentheses
