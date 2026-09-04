@@ -27,8 +27,11 @@ problems, and logs the results to the console.
 Optional flags:
 
 ```
-python leetcode_checker.py --usernames-file usernames.txt --problems-file problems.txt --delay 1.0
+python leetcode_checker.py -u usernames.txt -p problems.txt --delay 1.0
 ```
+
+- `-u` / `--usernames-file`
+- `-p` / `--problems-file`
 
 - `--delay` controls the pause (in seconds) between requests to LeetCode.
   Keep this reasonable to avoid getting rate-limited.

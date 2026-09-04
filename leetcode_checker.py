@@ -84,8 +84,8 @@ def main():
     parser = argparse.ArgumentParser(
         description="Check whether LeetCode usernames have recently solved given problems."
     )
-    parser.add_argument("--usernames-file", default="usernames.txt", help="Path to file with one LeetCode username per line")
-    parser.add_argument("--problems-file", default="problems.txt", help="Path to file with one LeetCode problem title-slug per line")
+    parser.add_argument("-u", "--usernames-file", default="usernames.txt", help="Path to file with one LeetCode username per line")
+    parser.add_argument("-p", "--problems-file", default="problems.txt", help="Path to file with one LeetCode problem title-slug per line")
     parser.add_argument("--delay", type=float, default=1.0, help="Seconds to wait between requests (be polite to LeetCode's API)")
     args = parser.parse_args()
 
